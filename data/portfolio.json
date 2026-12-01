@@ -3,7 +3,7 @@
     "fullName": "Peter Jay Ga-as",
     "shortName": "PJGAAS_",
     "role": "IT Student & Aspiring Software Developer",
-    "tagline": "Building clean, practical web and mobile applications from concept to deployment.",
+    "tagline": "Bachelor of Science in Information Technology student at Caraga State University – Main Campus, focused on building clean, practical web and mobile applications. Working with Java, Flutter/Dart, Firebase, and modern web technologies—taking real-world ideas from structured data and UI design through to live deployment.",
     "profileImage": "images/profile.jpg",
     "profileAlt": "Portrait of Peter Jay Ga-as",
     "ctaText": "Explore Projects",
@@ -13,10 +13,10 @@
     "email": "peterjay.gaas@carsu.edu.ph",
     "location": "Butuan City, Philippines",
     "about": {
-      "intro": "I am a Bachelor of Science in Information Technology (BSIT) student at Caraga State University – Main Campus with a strong passion for software, web, and mobile application development.",
-      "background": "Through academic coursework and hands-on coding projects, I have developed practical experience building data-driven Java applications, cross-platform Flutter mobile apps with Firebase, and responsive HTML/CSS websites.",
-      "interests": "Mobile and web app development, clean user interface design, cloud databases, and practical problem-solving.",
-      "goals": "To grow into a versatile full-stack software developer creating reliable, accessible, and user-centered digital solutions."
+      "intro": "I am a Bachelor of Science in Information Technology (BSIT) student at Caraga State University – Main Campus in Butuan City, Philippines, with a strong focus on software, web, and mobile application development.",
+      "background": "Through academic coursework and hands-on coding projects, I have built practical experience across Java data-driven systems (Agre-Marketing), cross-platform Flutter mobile apps backed by Firebase (NutriPlan), and responsive HTML5/CSS3 websites (White Hackers).",
+      "interests": "I enjoy mobile and web application architecture, clean UI design, cloud databases like Firestore, and turning everyday problems into structured, maintainable code.",
+      "goals": "My goal is to grow into a versatile full-stack software developer who builds reliable, accessible, and user-centered digital solutions."
     }
   },
   "socialLinks": [
