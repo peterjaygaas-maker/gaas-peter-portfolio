@@ -8,6 +8,7 @@ const ROMAN_NUMERALS = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", 
 const state = {
   portfolio: null,
   activeFilter: "All",
+  lastFocusedEl: null,
 };
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -435,6 +436,7 @@ function initModal() {
 }
 
 function openModal(project) {
+  state.lastFocusedEl = document.activeElement;
   const modal = document.getElementById("project-modal");
   document.getElementById("modal-image").src = project.image;
   document.getElementById("modal-image").alt = `${project.title} preview`;
@@ -457,6 +459,9 @@ function openModal(project) {
 
 function closeModal() {
   document.getElementById("project-modal").hidden = true;
+  if (state.lastFocusedEl && typeof state.lastFocusedEl.focus === "function") {
+    state.lastFocusedEl.focus();
+  }
 }
 
 /* Interactive Feature 5: Back-to-Top, Scroll Reveal & Active Nav */

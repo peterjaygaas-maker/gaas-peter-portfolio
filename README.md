@@ -26,6 +26,30 @@ A responsive, Swiss-minimalist personal portfolio website built with vanilla HTM
 - **Project Preview Lightbox Modal:** Displays full project preview, description, tech stack, and repository link with keyboard `Escape` support.
 - **Responsive Mobile Hamburger Menu & Scroll Spy:** Adapts cleanly across desktop, tablet, and mobile viewports with active section highlighting and a Back-to-Top button.
 
+## Running Locally
+
+Because browsers restrict `fetch()` over `file://`, serve the folder over HTTP:
+
+```bash
+python3 -m http.server 8000
+```
+
+Then open `http://localhost:8000/` (or use VS Code's **Live Server** extension).
+
+## Adding a Project (Data-Driven Test)
+
+Add a new object to the `projects` array in `data/portfolio.json` and refresh the page—no changes to `index.html` or `js/script.js` are needed:
+
+```json
+{
+  "title": "Project Title",
+  "description": "Short project summary.",
+  "image": "images/project1.jpg",
+  "technologies": ["JavaScript", "HTML5"],
+  "link": "https://github.com/peterjaygaas-maker/repo-name"
+}
+```
+
 ## Project Structure
 
 ```text
@@ -44,3 +68,9 @@ Ga-as_PeterJay_IT110-AIBR1/
     ├── project2.jpg
     └── project3.jpg
 ```
+
+## Acknowledgments
+
+- Minimalist Swiss-style layout and light/dark section inspiration adapted from [stephenavarraportfolio.vercel.app](https://stephenavarraportfolio.vercel.app/).
+- Typography served via Google Fonts (`Inter` and `JetBrains Mono`) with system font fallbacks.
+- Course specification: IT 110 – Final Project (JSON-Driven Personal Portfolio Website).

@@ -79,6 +79,10 @@ button {
   cursor: pointer;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 :focus-visible {
   outline: 2px solid var(--text-primary);
   outline-offset: 3px;
@@ -924,6 +928,11 @@ button {
   color: var(--dark-muted);
 }
 
+.modal-card .primary-btn {
+  background: var(--dark-text);
+  color: var(--dark-bg);
+}
+
 /* Scroll Reveal Animation */
 .reveal {
   opacity: 0;
@@ -1007,5 +1016,9 @@ button {
   .contact-item {
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .minimal-footer {
+    padding-bottom: 4.75rem;
   }
 }
