@@ -1,0 +1,84 @@
+{
+  "personalInfo": {
+    "fullName": "Peter Jay Ga-as",
+    "shortName": "PJGAAS_",
+    "role": "IT Student & Aspiring Software Developer",
+    "tagline": "Building clean, practical web and mobile applications from concept to deployment.",
+    "profileImage": "images/profile.jpg",
+    "profileAlt": "Portrait of Peter Jay Ga-as",
+    "ctaText": "Explore Projects",
+    "ctaTarget": "#projects",
+    "secondaryCtaText": "Contact Me",
+    "secondaryCtaTarget": "#contact",
+    "email": "peterjay.gaas@carsu.edu.ph",
+    "location": "Butuan City, Philippines",
+    "about": {
+      "intro": "I am a Bachelor of Science in Information Technology (BSIT) student at Caraga State University – Main Campus with a strong passion for software, web, and mobile application development.",
+      "background": "Through academic coursework and hands-on coding projects, I have developed practical experience building data-driven Java applications, cross-platform Flutter mobile apps with Firebase, and responsive HTML/CSS websites.",
+      "interests": "Mobile and web app development, clean user interface design, cloud databases, and practical problem-solving.",
+      "goals": "To grow into a versatile full-stack software developer creating reliable, accessible, and user-centered digital solutions."
+    }
+  },
+  "socialLinks": [
+    {
+      "platform": "GitHub",
+      "label": "github.com/peterjaygaas-maker",
+      "url": "https://github.com/peterjaygaas-maker"
+    },
+    {
+      "platform": "Facebook",
+      "label": "facebook.com/miracle.drago",
+      "url": "https://www.facebook.com/miracle.drago"
+    }
+  ],
+  "skills": [
+    {
+      "category": "Programming Languages",
+      "items": ["Java", "Dart", "JavaScript"]
+    },
+    {
+      "category": "Web & Mobile Development",
+      "items": ["HTML5", "CSS3", "Flutter"]
+    },
+    {
+      "category": "Tools & Platforms",
+      "items": ["Git", "GitHub", "Firebase", "VS Code"]
+    }
+  ],
+  "projects": [
+    {
+      "title": "Agre-Marketing",
+      "description": "A Java-based agricultural marketplace and order management system that tracks buyers, farmer products, and orders using structured CSV datasets.",
+      "image": "images/project1.jpg",
+      "technologies": ["Java", "CSV", "CLI"],
+      "link": "https://github.com/peterjaygaas-maker/Agre-Marketing"
+    },
+    {
+      "title": "NutriPlan",
+      "description": "A cross-platform Flutter mobile application for nutrition planning and meal management featuring Firebase Authentication, Cloud Firestore sync, and card-swiping meal discovery.",
+      "image": "images/project2.jpg",
+      "technologies": ["Flutter", "Dart", "Firebase"],
+      "link": "https://github.com/peterjaygaas-maker/study-buddy"
+    },
+    {
+      "title": "White Hackers",
+      "description": "A responsive team profile website built with semantic HTML5 and custom CSS3 styling to showcase team members and project collaboration.",
+      "image": "images/project3.jpg",
+      "technologies": ["HTML5", "CSS3", "Responsive Design"],
+      "link": "https://github.com/peterjaygaas-maker/white_hackers"
+    }
+  ],
+  "education": [
+    {
+      "institution": "Caraga State University – Main Campus",
+      "program": "Bachelor of Science in Information Technology (BSIT)",
+      "dates": "2022 – Present",
+      "location": "Butuan City, Philippines",
+      "description": "Coursework focused on object-oriented programming, web systems and technologies, mobile application development, and database management."
+    }
+  ],
+  "footer": {
+    "brand": "PJGAAS_",
+    "copyright": "© 2026 Peter Jay Ga-as. All rights reserved."
+  }
+}
