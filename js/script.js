@@ -36,7 +36,7 @@ async function loadPortfolio() {
   try {
     const response = await fetch(DATA_URL);
     if (!response.ok) {
-      throw new Error(`HTTP ${response.status} — Could not load ${DATA_URL}`);
+      throw new Error(`HTTP ${response.status}: Could not load ${DATA_URL}`);
     }
 
     const data = await response.json();
@@ -90,7 +90,7 @@ function renderHero(info) {
     avatarBtn.onclick = () =>
       openModal({
         title: info.fullName,
-        description: `${info.role} — ${info.location}`,
+        description: `${info.role} (${info.location})`,
         image: info.profileImage,
         technologies: [],
         link: "",

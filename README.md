@@ -7,7 +7,7 @@
 
 ## Description
 
-A responsive, Swiss-minimalist personal portfolio website built with vanilla HTML5, CSS3, and JavaScript. All portfolio content—personal profile, about details, skills, projects, education, contact links, and footer—is stored in `data/portfolio.json`, fetched dynamically via `fetch()`, and rendered into semantic HTML5 elements without any external frameworks.
+A responsive, Swiss-minimalist personal portfolio website built with vanilla HTML5, CSS3, and JavaScript. All portfolio content (personal profile, about details, skills, projects, education, contact links, and footer) is stored in `data/portfolio.json`, fetched dynamically via `fetch()`, and rendered into semantic HTML5 elements without any external frameworks.
 
 ## Technologies Used
 
@@ -38,7 +38,7 @@ Then open `http://localhost:8000/` (or use VS Code's **Live Server** extension).
 
 ## Adding a Project (Data-Driven Test)
 
-Add a new object to the `projects` array in `data/portfolio.json` and refresh the page—no changes to `index.html` or `js/script.js` are needed:
+Add a new object to the `projects` array in `data/portfolio.json` and refresh the page. No changes to `index.html` or `js/script.js` are needed:
 
 ```json
 {
