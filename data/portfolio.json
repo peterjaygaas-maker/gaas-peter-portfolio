@@ -75,6 +75,27 @@
       "dates": "2022 – Present",
       "location": "Butuan City, Philippines",
       "description": "Coursework focused on object-oriented programming, web systems and technologies, mobile application development, and database management."
+    },
+    {
+      "institution": "Butuan City School of Arts and Trade (BCSAT)",
+      "program": "Senior High School",
+      "dates": "2019 – 2021",
+      "location": "Butuan City, Philippines",
+      "description": "Completed Senior High School education, building foundational academic, technical, and problem-solving skills."
+    },
+    {
+      "institution": "Ampayon National High School",
+      "program": "Junior High School",
+      "dates": "2015 – 2019",
+      "location": "Ampayon, Butuan City",
+      "description": "Completed Junior High School education with a focus on core academic subjects and early computer literacy."
+    },
+    {
+      "institution": "Ampayon Central Elementary School",
+      "program": "Elementary Education",
+      "dates": "2009 – 2015",
+      "location": "Ampayon, Butuan City",
+      "description": "Completed primary education."
     }
   ],
   "footer": {
