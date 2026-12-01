@@ -65,7 +65,6 @@ function renderAll(data) {
   renderSkills(skills);
   renderProjectFilters(projects);
   renderProjects(projects, state.activeFilter);
-  renderJsonMockup(data);
   renderEducation(education);
   renderContact(personalInfo, socialLinks);
   renderFooter(footer, personalInfo);
@@ -264,19 +263,6 @@ function renderProjects(projects, activeTech) {
     card.append(thumbBtn, info);
     container.appendChild(card);
   });
-}
-
-function renderJsonMockup(data) {
-  const codeEl = document.getElementById("json-preview-code");
-  const summary = {
-    student: data.personalInfo.fullName,
-    role: data.personalInfo.role,
-    location: data.personalInfo.location,
-    skillCategories: data.skills.length,
-    totalProjects: data.projects.length,
-    latestProject: data.projects[0]?.title || "",
-  };
-  codeEl.textContent = JSON.stringify(summary, null, 2);
 }
 
 function renderEducation(educationList) {

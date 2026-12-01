@@ -576,9 +576,8 @@ button {
 
 .projects-layout {
   display: grid;
-  grid-template-columns: 1.45fr 1fr;
-  gap: 2.5rem;
-  align-items: start;
+  grid-template-columns: 1fr;
+  gap: 2rem;
 }
 
 .projects-list {
