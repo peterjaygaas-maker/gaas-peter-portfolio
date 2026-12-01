@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio | JSON-Driven Personal Website</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Ambient Swiss Grid Background -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="mesh-blob blob-1"></div>
+    <div class="mesh-blob blob-2"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <!-- Header & Floating Pill Navigation -->
+  <header class="site-header">
+    <nav class="navbar" id="navbar" aria-label="Primary Navigation">
+      <a href="#hero" class="nav-brand" id="nav-brand">PORTFOLIO_</a>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#hero" class="nav-link active" data-section="hero">Home</a></li>
+        <li><a href="#about" class="nav-link" data-section="about">About</a></li>
+        <li><a href="#skills" class="nav-link" data-section="skills">Skills</a></li>
+        <li><a href="#projects" class="nav-link" data-section="projects">Projects</a></li>
+        <li><a href="#education" class="nav-link" data-section="education">Education</a></li>
+        <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button
+          type="button"
+          class="theme-toggle"
+          id="theme-toggle"
+          aria-label="Toggle dark or light theme"
+          title="Toggle theme"
+        >
+          <span class="theme-icon" id="theme-icon" aria-hidden="true">◐</span>
+          <span class="theme-label" id="theme-label">Dark</span>
+        </button>
+
+        <button
+          type="button"
+          class="hamburger"
+          id="hamburger-btn"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+
+      <ul class="mobile-nav-links" id="mobile-menu">
+        <li><a href="#hero" class="nav-link" data-section="hero">Home</a></li>
+        <li><a href="#about" class="nav-link" data-section="about">About</a></li>
+        <li><a href="#skills" class="nav-link" data-section="skills">Skills</a></li>
+        <li><a href="#projects" class="nav-link" data-section="projects">Projects</a></li>
+        <li><a href="#education" class="nav-link" data-section="education">Education</a></li>
+        <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- Loading & Error Feedback -->
+    <div id="loading-state" class="status-banner" role="status" aria-live="polite">
+      <div class="spinner" aria-hidden="true"></div>
+      <p>Loading portfolio data from JSON...</p>
+    </div>
+
+    <div id="error-state" class="status-banner status-error" role="alert" hidden>
+      <p id="error-message">Unable to load portfolio data.</p>
+      <button type="button" class="btn secondary-btn" id="retry-btn">Retry</button>
+    </div>
+
+    <!-- 1. Home / Hero Section -->
+    <section id="hero" class="hero section" aria-labelledby="hero-name" hidden>
+      <div class="container">
+        <p class="overline" id="hero-role"></p>
+        <div class="hero-content">
+          <div class="hero-avatar-wrap">
+            <img id="hero-image" src="" alt="" class="hero-avatar" />
+          </div>
+          <div class="hero-text">
+            <h1 id="hero-name"></h1>
+            <p class="hero-tagline" id="hero-tagline"></p>
+            <div class="hero-actions" id="hero-actions"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. About Me Section -->
+    <section id="about" class="section" aria-labelledby="about-heading" hidden>
+      <div class="container">
+        <p class="overline">— 01 / ABOUT ME</p>
+        <h2 id="about-heading" class="section-title">
+          Background <span class="muted-heading">&amp; Direction</span>
+        </h2>
+        <div class="about-grid" id="about-container"></div>
+      </div>
+    </section>
+
+    <!-- 3. Skills Section -->
+    <section id="skills" class="section" aria-labelledby="skills-heading" hidden>
+      <div class="container">
+        <p class="overline">— 02 / CAPABILITIES</p>
+        <h2 id="skills-heading" class="section-title">
+          Technical <span class="muted-heading">Skills</span>
+        </h2>
+        <div class="skills-grid" id="skills-container"></div>
+      </div>
+    </section>
+
+    <!-- 4. Projects Section (Dark Contrast Showcase) -->
+    <section id="projects" class="dark-section full-width-section section" aria-labelledby="projects-heading" hidden>
+      <div class="container">
+        <div class="projects-header">
+          <div>
+            <p class="overline">— 03 / SELECTED WORK</p>
+            <h2 id="projects-heading" class="section-title">
+              Featured <span class="muted-heading">Projects</span>
+            </h2>
+          </div>
+          <div class="filter-bar" id="project-filters" role="group" aria-label="Filter projects by technology"></div>
+        </div>
+
+        <div class="projects-layout">
+          <div class="projects-list" id="projects-container"></div>
+
+          <aside class="code-mockup" aria-label="Dynamic JSON profile summary">
+            <div class="code-mockup-header">
+              <div class="window-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="code-filename">data/portfolio.json</span>
+            </div>
+            <pre class="code-mockup-body"><code id="json-preview-code"></code></pre>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Education Section -->
+    <section id="education" class="section" aria-labelledby="education-heading" hidden>
+      <div class="container">
+        <p class="overline">— 04 / ACADEMIC</p>
+        <h2 id="education-heading" class="section-title">
+          Education <span class="muted-heading">&amp; Studies</span>
+        </h2>
+        <div class="education-list" id="education-container"></div>
+      </div>
+    </section>
+
+    <!-- 6. Contact Section (Dark Contrast) -->
+    <section id="contact" class="dark-section full-width-section section" aria-labelledby="contact-heading" hidden>
+      <div class="container">
+        <p class="overline">— 05 / GET IN TOUCH</p>
+        <h2 id="contact-heading" class="section-title">
+          Let&rsquo;s <span class="muted-heading">Connect</span>
+        </h2>
+        <div class="contact-layout" id="contact-container"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. Footer -->
+  <footer class="minimal-footer" id="site-footer" hidden>
+    <div class="container footer-inner">
+      <span class="footer-brand" id="footer-brand"></span>
+      <p class="footer-copy" id="footer-copyright"></p>
+    </div>
+  </footer>
+
+  <!-- Back-to-Top Button -->
+  <button
+    type="button"
+    id="back-to-top"
+    class="back-to-top"
+    aria-label="Back to top"
+    title="Back to top"
+    hidden
+  >
+    ↑
+  </button>
+
+  <!-- Project Preview Lightbox Modal -->
+  <div
+    id="project-modal"
+    class="modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    hidden
+  >
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Close preview">
+        ×
+      </button>
+      <img id="modal-image" src="" alt="" class="modal-image" />
+      <div class="modal-body">
+        <h3 id="modal-title"></h3>
+        <p id="modal-description"></p>
+        <div id="modal-tech" class="tech-list"></div>
+        <a id="modal-link" href="#" target="_blank" rel="noopener noreferrer" class="btn primary-btn">
+          View on GitHub ↗
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
