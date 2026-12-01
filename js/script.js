@@ -85,6 +85,18 @@ function renderHero(info) {
   img.src = info.profileImage;
   img.alt = info.profileAlt || `${info.fullName} profile photo`;
 
+  const avatarBtn = document.getElementById("hero-avatar-btn");
+  if (avatarBtn) {
+    avatarBtn.onclick = () =>
+      openModal({
+        title: info.fullName,
+        description: `${info.role} — ${info.location}`,
+        image: info.profileImage,
+        technologies: [],
+        link: "",
+      });
+  }
+
   const actionsEl = document.getElementById("hero-actions");
   actionsEl.replaceChildren();
 
@@ -428,7 +440,13 @@ function openModal(project) {
   document.getElementById("modal-image").alt = `${project.title} preview`;
   document.getElementById("modal-title").textContent = project.title;
   document.getElementById("modal-description").textContent = project.description;
-  document.getElementById("modal-link").href = project.link;
+  const modalLink = document.getElementById("modal-link");
+  if (project.link) {
+    modalLink.href = project.link;
+    modalLink.hidden = false;
+  } else {
+    modalLink.hidden = true;
+  }
 
   const techEl = document.getElementById("modal-tech");
   techEl.replaceChildren();
@@ -438,6 +456,7 @@ function openModal(project) {
     badge.textContent = tech;
     techEl.appendChild(badge);
   });
+  techEl.hidden = !(project.technologies && project.technologies.length);
 
   modal.hidden = false;
   document.getElementById("modal-close").focus();
