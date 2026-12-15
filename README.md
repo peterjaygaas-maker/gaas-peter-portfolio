@@ -7,7 +7,7 @@
 
 ## Description
 
-A simple, responsive personal portfolio built with vanilla HTML5, CSS3, and JavaScript. All portfolio content is stored in `data/portfolio.json`, loaded with `fetch()`, and displayed in semantic HTML elements. The interface uses system fonts, basic layouts, simple form controls, and direct links without frameworks or visual effects.
+A simple, responsive personal portfolio built with vanilla HTML5, CSS3, and JavaScript. All portfolio content is stored in `data/portfolio.json`, loaded with `fetch()`, and displayed in semantic HTML elements. The interface uses system fonts, basic layouts, simple form controls, and direct links without frameworks or visual effects. Buttons use a consistent black-on-white style throughout.
 
 ## Technologies Used
 
@@ -22,8 +22,17 @@ A simple, responsive personal portfolio built with vanilla HTML5, CSS3, and Java
 - Loads profile, about, skills, projects, education, contact, and footer content from JSON
 - Shows a plain loading message and a retry button if loading fails
 - Provides a simple mobile navigation menu and active navigation links
+- Consistent button styling (black background, white text) for all actions
 - Links directly to project repositories, email, and social profiles
 - Updates automatically when new JSON content is added
+
+## Design Notes
+
+- No animations, transitions, gradients, shadows, or glassmorphism
+- No theme toggle, modals, or complex dialog interactions
+- System fonts only (Arial/Helvetica/sans-serif)
+- Simple bordered cards and basic button styles
+- Project technology filter removed — all projects display in a simple list
 
 ## Running Locally
 
