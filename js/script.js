@@ -257,9 +257,9 @@ function renderFooter(footer, info, socialLinks) {
   document.getElementById("footer-copyright").textContent =
     (footer && footer.copyright) || `© ${new Date().getFullYear()} ${info.fullName}`;
 
-  // Add social links to footer
-  const footerInner = document.querySelector(".footer-inner");
-  if (footerInner && socialLinks && socialLinks.length > 0) {
+  // Add social links to footer (inside footer-left, next to brand)
+  const footerLeft = document.querySelector(".footer-left");
+  if (footerLeft && socialLinks && socialLinks.length > 0) {
     const socialDiv = document.createElement("div");
     socialDiv.className = "footer-social d-flex gap-3";
 
@@ -280,7 +280,7 @@ function renderFooter(footer, info, socialLinks) {
       socialDiv.appendChild(link);
     });
 
-    footerInner.appendChild(socialDiv);
+    footerLeft.appendChild(socialDiv);
   }
 }
 
