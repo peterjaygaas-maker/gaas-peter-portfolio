@@ -286,30 +286,6 @@ function renderFooter(footer, info, socialLinks) {
     (footer && footer.brand) || info.shortName || info.fullName;
   document.getElementById("footer-copyright").textContent =
     (footer && footer.copyright) || `© ${new Date().getFullYear()} ${info.fullName}`;
-
-  const socialContainer = document.getElementById("footer-social");
-  if (socialContainer && socialLinks && socialLinks.length > 0) {
-    socialContainer.innerHTML = "";
-    socialLinks.forEach((social) => {
-      const link = document.createElement("a");
-      link.href = social.url;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      link.className = "footer-social-link";
-      
-      let icon = "";
-      if (social.platform === "GitHub") {
-        icon = githubIcon();
-      } else if (social.platform === "Facebook") {
-        icon = facebookIcon();
-      } else {
-        icon = linkIcon();
-      }
-      
-      link.innerHTML = `${icon} ${social.label}`;
-      socialContainer.appendChild(link);
-    });
-  }
 }
 
 /* ========== ICON HELPERS (inline SVGs) ========== */
