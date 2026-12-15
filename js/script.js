@@ -45,7 +45,7 @@ function renderAll(data) {
   renderProjects(projects);
   renderEducation(education);
   renderContact(personalInfo, socialLinks);
-  renderFooter(footer, personalInfo);
+  renderFooter(footer, personalInfo, socialLinks);
 
   const visibleIds = ["hero", "about", "skills", "projects", "education", "contact", "site-footer"];
   visibleIds.forEach((id) => {
@@ -193,7 +193,7 @@ function renderEducation(educationList) {
     cardBody.className = "card-body d-flex flex-column";
 
     const dates = document.createElement("span");
-    dates.className = "badge bg-primary mb-2";
+    dates.className = "badge bg-dark mb-2";
     dates.textContent = education.dates;
 
     const program = document.createElement("h4");
@@ -205,7 +205,7 @@ function renderEducation(educationList) {
     institution.textContent = education.institution;
 
     const location = document.createElement("p");
-    location.className = "card-text text-secondary small";
+    location.className = "card-text text-muted small";
     location.innerHTML = `<i class="bi bi-geo-alt"></i> ${education.location || ""}`;
 
     const description = document.createElement("p");
@@ -223,152 +223,65 @@ function renderContact(info, socialLinks) {
   const container = document.getElementById("contact-container");
   container.replaceChildren();
 
-  // Left column - Contact info and message
-  const leftCol = document.createElement("div");
-  leftCol.className = "col-md-6";
+  const col = document.createElement("div");
+  col.className = "col-12";
 
-  const infoCard = document.createElement("div");
-  infoCard.className = "card h-100 shadow-sm border-0";
+  const card = document.createElement("div");
+  card.className = "card shadow-sm border-0";
 
-  const infoCardBody = document.createElement("div");
-  infoCardBody.className = "card-body";
+  const cardBody = document.createElement("div");
+  cardBody.className = "card-body";
 
   const lead = document.createElement("p");
   lead.className = "lead text-muted";
   lead.textContent = `Open to academic collaborations, internships, and software development opportunities.`;
 
   const location = document.createElement("p");
-  location.className = "text-secondary";
+  location.className = "text-muted";
   location.innerHTML = `<i class="bi bi-geo-alt"></i> Based in ${info.location}.`;
 
   const emailBtn = document.createElement("a");
   emailBtn.href = `mailto:${info.email}`;
-  emailBtn.className = "btn primary-btn mb-3";
+  emailBtn.className = "btn primary-btn";
   emailBtn.textContent = `Email Me`;
 
-  infoCardBody.append(lead, location, emailBtn);
-  infoCard.appendChild(infoCardBody);
-  leftCol.appendChild(infoCard);
-
-  // Social links card
-  const socialCard = document.createElement("div");
-  socialCard.className = "card mt-3 shadow-sm border-0";
-
-  const socialCardBody = document.createElement("div");
-  socialCardBody.className = "card-body";
-
-  const socialTitle = document.createElement("h5");
-  socialTitle.className = "card-title mb-3";
-  socialTitle.textContent = "Connect with me";
-
-  const socialList = document.createElement("ul");
-  socialList.className = "list-unstyled";
-
-  socialLinks.forEach((social) => {
-    const li = document.createElement("li");
-    li.className = "mb-2";
-
-    const link = document.createElement("a");
-    link.href = social.url;
-    link.className = "text-decoration-none d-flex align-items-center gap-2";
-    if (social.platform === "GitHub") {
-      link.innerHTML = `<i class="bi bi-github text-dark fs-5"></i> ${social.label}`;
-    } else if (social.platform === "Facebook") {
-      link.innerHTML = `<i class="bi bi-facebook text-primary fs-5"></i> ${social.label}`;
-    } else {
-      link.textContent = `${social.platform}: ${social.label}`;
-    }
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-
-    li.appendChild(link);
-    socialList.appendChild(li);
-  });
-
-  socialCardBody.append(socialTitle, socialList);
-  socialCard.appendChild(socialCardBody);
-  leftCol.appendChild(socialCard);
-
-  // Right column - Simple contact form
-  const rightCol = document.createElement("div");
-  rightCol.className = "col-md-6";
-
-  const formCard = document.createElement("div");
-  formCard.className = "card h-100 shadow-sm border-0";
-
-  const formCardBody = document.createElement("div");
-  formCardBody.className = "card-body";
-
-  const formTitle = document.createElement("h5");
-  formTitle.className = "card-title mb-3";
-  formTitle.textContent = "Send a Message";
-
-  const form = document.createElement("form");
-  form.className = "needs-validation";
-  form.noValidate = true;
-
-  const nameGroup = document.createElement("div");
-  nameGroup.className = "mb-3";
-  nameGroup.innerHTML = `
-    <label for="contact-name" class="form-label">Name</label>
-    <input type="text" class="form-control" id="contact-name" required>
-    <div class="invalid-feedback">Please enter your name</div>
-  `;
-
-  const emailGroup = document.createElement("div");
-  emailGroup.className = "mb-3";
-  emailGroup.innerHTML = `
-    <label for="contact-email" class="form-label">Email</label>
-    <input type="email" class="form-control" id="contact-email" required>
-    <div class="invalid-feedback">Please enter a valid email</div>
-  `;
-
-  const subjectGroup = document.createElement("div");
-  subjectGroup.className = "mb-3";
-  subjectGroup.innerHTML = `
-    <label for="contact-subject" class="form-label">Subject</label>
-    <input type="text" class="form-control" id="contact-subject" required>
-    <div class="invalid-feedback">Please enter a subject</div>
-  `;
-
-  const messageGroup = document.createElement("div");
-  messageGroup.className = "mb-3";
-  messageGroup.innerHTML = `
-    <label for="contact-message" class="form-label">Message</label>
-    <textarea class="form-control" id="contact-message" rows="4" required></textarea>
-    <div class="invalid-feedback">Please enter a message</div>
-  `;
-
-  const submitBtn = document.createElement("button");
-  submitBtn.type = "submit";
-  submitBtn.className = "btn primary-btn w-100";
-  submitBtn.textContent = "Send Message";
-
-  form.append(nameGroup, emailGroup, subjectGroup, messageGroup, submitBtn);
-  formCardBody.append(formTitle, form);
-  formCard.appendChild(formCardBody);
-  rightCol.appendChild(formCard);
-
-  container.append(leftCol, rightCol);
-
-  // Add form validation
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
-    if (form.checkValidity()) {
-      alert("Thanks for your message! I'll get back to you soon.");
-      form.reset();
-      form.classList.remove("was-validated");
-    } else {
-      form.classList.add("was-validated");
-    }
-  });
+  cardBody.append(lead, location, emailBtn);
+  card.appendChild(cardBody);
+  col.appendChild(card);
+  container.appendChild(col);
 }
 
-function renderFooter(footer, info) {
+function renderFooter(footer, info, socialLinks) {
   document.getElementById("footer-brand").textContent =
     (footer && footer.brand) || info.shortName || info.fullName;
   document.getElementById("footer-copyright").textContent =
     (footer && footer.copyright) || `© ${new Date().getFullYear()} ${info.fullName}`;
+
+  // Add social links to footer
+  const footerInner = document.querySelector(".footer-inner");
+  if (footerInner && socialLinks && socialLinks.length > 0) {
+    const socialDiv = document.createElement("div");
+    socialDiv.className = "footer-social d-flex gap-3";
+
+    socialLinks.forEach((social) => {
+      const link = document.createElement("a");
+      link.href = social.url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.className = "text-muted text-decoration-none d-flex align-items-center gap-1";
+      link.style.fontSize = "0.875rem";
+      if (social.platform === "GitHub") {
+        link.innerHTML = `<i class="bi bi-github"></i> ${social.label}`;
+      } else if (social.platform === "Facebook") {
+        link.innerHTML = `<i class="bi bi-facebook"></i> ${social.label}`;
+      } else {
+        link.textContent = `${social.platform}: ${social.label}`;
+      }
+      socialDiv.appendChild(link);
+    });
+
+    footerInner.appendChild(socialDiv);
+  }
 }
 
 function initNavigation() {
