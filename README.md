@@ -1,68 +1,31 @@
-# JSON-Driven Personal Portfolio Website
+# Personal Portfolio Website
 
 **Author:** Peter Jay Ga-as (`IT110-AIBR1`)  
 **Course:** IT 110 – Final Project  
-**Repository:** https://github.com/peterjaygaas-maker/gaas-peter-portfolio  
-**Live Website:** https://peterjaygaas-maker.github.io/gaas-peter-portfolio/
+**Repository:** [https://github.com/peterjaygaas-maker/gaas-peter-portfolio](https://github.com/peterjaygaas-maker/gaas-peter-portfolio)  
+**Live Website:** [https://peterjaygaas-maker.github.io/gaas-peter-portfolio/](https://peterjaygaas-maker.github.io/gaas-peter-portfolio/)
 
-## Description
+## About
 
-A simple personal portfolio built with HTML5, CSS3, and JavaScript. All content comes from `data/portfolio.json` and loads with `fetch()`.
+This is my personal portfolio website built for my IT 110 final project. It shows my profile, education, skills, projects, and contact information. All content comes from a JSON file so it's easy to update.
 
-## Technologies
+## What's Included
 
-- HTML5, CSS3, JavaScript (vanilla)
-- JSON data file
-- GitHub Pages hosting
+- **Home** — My name, role, and a short introduction
+- **About Me** — Background, interests, and goals
+- **Skills** — Programming languages, web/mobile development, and tools
+- **Projects** — Three projects with descriptions, technologies used, and GitHub links
+- **Education** — Four education records from elementary to university
+- **Contact** — Email, GitHub, and Facebook links
 
-## Features
+## How It Works
 
-- Loads profile, about, skills, projects, education, contact from JSON
-- Loading message with retry button
-- Mobile navigation menu
-- Black buttons for all actions
-- Links to GitHub, email, Facebook
-- Add projects by editing JSON only
+The website loads all content from `data/portfolio.json` using JavaScript. To add a new project or update information, you just edit the JSON file — no need to change the HTML or JavaScript.
 
-## Run Locally
+## Design
 
-```bash
-python3 -m http.server 8000
-```
+Simple and clean. No animations, no complex effects, no frameworks. Just plain HTML, CSS, and JavaScript that works.
 
-Open http://localhost:8000/
+---
 
-## Add a Project
-
-Edit `data/portfolio.json` and add to the `projects` array:
-
-```json
-{
-  "title": "Project Title",
-  "description": "Short summary.",
-  "image": "images/project1.jpg",
-  "technologies": ["JavaScript", "HTML5"],
-  "link": "https://github.com/peterjaygaas-maker/repo-name"
-}
-```
-
-Refresh the page — no code changes needed.
-
-## Project Structure
-
-```
-Ga-as_PeterJay_IT110-AIBR1/
-├── index.html
-├── README.md
-├── data/portfolio.json
-├── css/style.css
-├── js/script.js
-└── images/
-```
-
-## Notes
-
-- No animations, no theme toggle, no modals
-- System fonts only
-- Simple borders and buttons
-- All projects show in a list (no filter)
+*Course requirement: IT 110 – Final Project (JSON-Driven Personal Portfolio Website)*
