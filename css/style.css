@@ -244,38 +244,6 @@ button {
 }
 
 /* Projects */
-.section-heading {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 16px;
-  margin-bottom: 20px;
-}
-
-.section-heading .section-title {
-  margin-bottom: 0;
-}
-
-.project-filter {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.project-filter label {
-  font-size: 14px;
-}
-
-.project-filter select {
-  padding: 6px;
-  color: var(--text-color);
-  background: #ffffff;
-  border: 1px solid var(--border-color);
-  border-radius: 3px;
-}
-
 .projects-list {
   display: grid;
   gap: 20px;
@@ -425,10 +393,5 @@ button {
 
   .hero-text h1 {
     font-size: 28px;
-  }
-
-  .project-filter {
-    align-items: flex-start;
-    flex-direction: column;
   }
 }

@@ -1,7 +1,6 @@
 /* JSON-driven portfolio using vanilla JavaScript */
 
 const DATA_URL = "data/portfolio.json";
-let activeFilter = "All";
 
 document.addEventListener("DOMContentLoaded", () => {
   initNavigation();
@@ -43,8 +42,7 @@ function renderAll(data) {
   renderHero(personalInfo);
   renderAbout(personalInfo.about);
   renderSkills(skills);
-  renderProjectFilters(projects);
-  renderProjects(projects, activeFilter);
+  renderProjects(projects);
   renderEducation(education);
   renderContact(personalInfo, socialLinks);
   renderFooter(footer, personalInfo);
@@ -131,42 +129,11 @@ function renderSkills(skills) {
   });
 }
 
-function renderProjectFilters(projects) {
-  const select = document.getElementById("project-filter");
-  select.replaceChildren();
-
-  const techSet = new Set(["All"]);
-  projects.forEach((project) => {
-    (project.technologies || []).forEach((tech) => techSet.add(tech));
-  });
-
-  if (!techSet.has(activeFilter)) {
-    activeFilter = "All";
-  }
-
-  techSet.forEach((tech) => {
-    const option = document.createElement("option");
-    option.value = tech;
-    option.textContent = tech;
-    option.selected = tech === activeFilter;
-    select.appendChild(option);
-  });
-
-  select.onchange = () => {
-    activeFilter = select.value;
-    renderProjects(projects, activeFilter);
-  };
-}
-
-function renderProjects(projects, activeTech) {
+function renderProjects(projects) {
   const container = document.getElementById("projects-container");
   container.replaceChildren();
 
-  const filteredProjects = activeTech === "All"
-    ? projects
-    : projects.filter((project) => (project.technologies || []).includes(activeTech));
-
-  filteredProjects.forEach((project) => {
+  projects.forEach((project) => {
     const article = document.createElement("article");
     article.className = "project-card";
 

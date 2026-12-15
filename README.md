@@ -21,7 +21,6 @@ A simple, responsive personal portfolio built with vanilla HTML5, CSS3, and Java
 
 - Loads profile, about, skills, projects, education, contact, and footer content from JSON
 - Shows a plain loading message and a retry button if loading fails
-- Filters projects with a native technology dropdown
 - Provides a simple mobile navigation menu and active navigation links
 - Links directly to project repositories, email, and social profiles
 - Updates automatically when new JSON content is added
