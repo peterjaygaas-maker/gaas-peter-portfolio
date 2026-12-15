@@ -25,10 +25,18 @@ The website loads all content from `data/portfolio.json` using JavaScript. To ad
 ## Built With
 
 - **HTML5** — Semantic structure
-- **CSS3** — Custom properties, responsive grid
-- **JavaScript (ES6+)** — Dynamic rendering from JSON
-- **Bootstrap 5.3** — Components, grid, icons (via CDN)
+- **CSS3** — Custom properties, CSS Grid, Flexbox, responsive design, dark mode
+- **JavaScript (ES6+)** — Dynamic rendering from JSON, IntersectionObserver, localStorage
 - **GitHub Pages** — Hosting
+
+## Interactive Features
+
+1. **Mobile Hamburger Menu** — Responsive navigation for small screens
+2. **Active Navigation Highlighting** — Updates on scroll via IntersectionObserver
+3. **Dark/Light Theme Toggle** — Persists preference in localStorage
+4. **Project Technology Filter** — Filter projects by technology stack
+5. **Quick Preview Modal** — View project details without leaving the page
+6. **Back-to-Top Button** — Appears after scrolling down
 
 ---
 
