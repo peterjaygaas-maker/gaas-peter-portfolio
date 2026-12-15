@@ -94,21 +94,15 @@ function renderAbout(about) {
     col.className = "col-md-6 col-lg-3";
 
     const card = document.createElement("div");
-    card.className = "card h-100 border-0 shadow-sm";
-
-    const cardBody = document.createElement("div");
-    cardBody.className = "card-body";
+    card.className = "about-card";
 
     const heading = document.createElement("h3");
-    heading.className = "card-title h5 text-primary";
     heading.textContent = entry.title;
 
     const body = document.createElement("p");
-    body.className = "card-text text-muted small";
     body.textContent = entry.text;
 
-    cardBody.append(heading, body);
-    card.appendChild(cardBody);
+    card.append(heading, body);
     col.appendChild(card);
     container.appendChild(col);
   });
@@ -123,27 +117,21 @@ function renderSkills(skills) {
     col.className = "col-md-6 col-lg-4";
 
     const card = document.createElement("div");
-    card.className = "card h-100 border-0 shadow-sm";
-
-    const cardBody = document.createElement("div");
-    cardBody.className = "card-body";
+    card.className = "skill-card";
 
     const heading = document.createElement("h3");
-    heading.className = "card-title h5 text-primary mb-3";
     heading.textContent = group.category;
 
-    const badgeWrap = document.createElement("div");
-    badgeWrap.className = "d-flex flex-wrap gap-2";
+    const list = document.createElement("ul");
+    list.className = "skill-list";
 
     group.items.forEach((item) => {
-      const badge = document.createElement("span");
-      badge.className = "badge bg-light text-dark border px-3 py-2 fs-6";
-      badge.textContent = item;
-      badgeWrap.appendChild(badge);
+      const li = document.createElement("li");
+      li.textContent = item;
+      list.appendChild(li);
     });
 
-    cardBody.append(heading, badgeWrap);
-    card.appendChild(cardBody);
+    card.append(heading, list);
     col.appendChild(card);
     container.appendChild(col);
   });
