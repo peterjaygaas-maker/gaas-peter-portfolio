@@ -161,7 +161,7 @@ function renderProjects(projects) {
     repoLink.href = project.link;
     repoLink.target = "_blank";
     repoLink.rel = "noopener noreferrer";
-    repoLink.className = "project-link";
+    repoLink.className = "btn primary-btn";
     repoLink.textContent = "View on GitHub";
 
     info.append(title, description, technologies, repoLink);
