@@ -7,24 +7,24 @@
 
 ## Description
 
-A responsive, Swiss-minimalist personal portfolio website built with vanilla HTML5, CSS3, and JavaScript. All portfolio content (personal profile, about details, skills, projects, education, contact links, and footer) is stored in `data/portfolio.json`, fetched dynamically via `fetch()`, and rendered into semantic HTML5 elements without any external frameworks.
+A simple, responsive personal portfolio built with vanilla HTML5, CSS3, and JavaScript. All portfolio content is stored in `data/portfolio.json`, loaded with `fetch()`, and displayed in semantic HTML elements. The interface uses system fonts, basic layouts, simple form controls, and direct links without frameworks or visual effects.
 
 ## Technologies Used
 
-- **HTML5** (semantic layout: `<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<footer>`)
-- **CSS3** (Custom Properties, Flexbox, CSS Grid, responsive `@media` queries, glassmorphic cards)
-- **JavaScript (ES6+)** (`fetch()`, `async/await`, `try/catch`, dynamic DOM rendering, `IntersectionObserver`)
-- **JSON** (`data/portfolio.json` structured data source)
-- **GitHub Pages** (static hosting)
+- **HTML5:** Semantic page structure and accessible form labels
+- **CSS3:** Flexbox, CSS Grid, custom properties, and responsive media queries
+- **JavaScript:** `fetch()`, `async/await`, `try/catch`, and dynamic DOM rendering
+- **JSON:** Portfolio content in `data/portfolio.json`
+- **GitHub Pages:** Static hosting
 
 ## Features
 
-- **Dynamic JSON Rendering:** Loads `data/portfolio.json` with `fetch()` + `response.ok` check, loading spinner, and retryable error state.
-- **Data-Driven Extensibility:** Adding new projects, skills, education entries, or social links in `data/portfolio.json` updates the UI automatically on refresh.
-- **Dark / Light Theme Toggle:** Persists user theme preference in `localStorage`.
-- **Technology Project Filter:** Dynamically generates filter buttons from the projects' `technologies` arrays.
-- **Project Preview Lightbox Modal:** Displays full project preview, description, tech stack, and repository link with keyboard `Escape` support.
-- **Responsive Mobile Hamburger Menu & Scroll Spy:** Adapts cleanly across desktop, tablet, and mobile viewports with active section highlighting and a Back-to-Top button.
+- Loads profile, about, skills, projects, education, contact, and footer content from JSON
+- Shows a plain loading message and a retry button if loading fails
+- Filters projects with a native technology dropdown
+- Provides a simple mobile navigation menu and active navigation links
+- Links directly to project repositories, email, and social profiles
+- Updates automatically when new JSON content is added
 
 ## Running Locally
 
@@ -36,7 +36,7 @@ python3 -m http.server 8000
 
 Then open `http://localhost:8000/` (or use VS Code's **Live Server** extension).
 
-## Adding a Project (Data-Driven Test)
+## Adding a Project
 
 Add a new object to the `projects` array in `data/portfolio.json` and refresh the page. No changes to `index.html` or `js/script.js` are needed:
 
@@ -71,6 +71,4 @@ Ga-as_PeterJay_IT110-AIBR1/
 
 ## Acknowledgments
 
-- Minimalist Swiss-style layout and light/dark section inspiration adapted from [stephenavarraportfolio.vercel.app](https://stephenavarraportfolio.vercel.app/).
-- Typography served via Google Fonts (`Inter` and `JetBrains Mono`) with system font fallbacks.
-- Course specification: IT 110 – Final Project (JSON-Driven Personal Portfolio Website).
+Course specification: IT 110 – Final Project (JSON-Driven Personal Portfolio Website).

@@ -1,27 +1,11 @@
-/* ==========================================================================
-   JSON-Driven Portfolio Application (Vanilla ES6+)
-   ========================================================================== */
+/* JSON-driven portfolio using vanilla JavaScript */
 
 const DATA_URL = "data/portfolio.json";
-const ROMAN_NUMERALS = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"];
-
-const state = {
-  portfolio: null,
-  activeFilter: "All",
-  lastFocusedEl: null,
-};
+let activeFilter = "All";
 
 document.addEventListener("DOMContentLoaded", () => {
-  initThemeToggle();
   initNavigation();
-  initModal();
-  initBackToTop();
-
-  const retryBtn = document.getElementById("retry-btn");
-  if (retryBtn) {
-    retryBtn.addEventListener("click", loadPortfolio);
-  }
-
+  document.getElementById("retry-btn").addEventListener("click", loadPortfolio);
   loadPortfolio();
 });
 
@@ -40,12 +24,8 @@ async function loadPortfolio() {
     }
 
     const data = await response.json();
-    state.portfolio = data;
-
     renderAll(data);
     loadingEl.hidden = true;
-    revealSections();
-    initScrollSpy();
   } catch (error) {
     console.error("Portfolio load failed:", error);
     loadingEl.hidden = true;
@@ -64,38 +44,25 @@ function renderAll(data) {
   renderAbout(personalInfo.about);
   renderSkills(skills);
   renderProjectFilters(projects);
-  renderProjects(projects, state.activeFilter);
+  renderProjects(projects, activeFilter);
   renderEducation(education);
   renderContact(personalInfo, socialLinks);
   renderFooter(footer, personalInfo);
 
   const visibleIds = ["hero", "about", "skills", "projects", "education", "contact", "site-footer"];
   visibleIds.forEach((id) => {
-    const el = document.getElementById(id);
-    if (el) el.hidden = false;
+    document.getElementById(id).hidden = false;
   });
 }
 
 function renderHero(info) {
-  document.getElementById("hero-role").textContent = `— ${info.role}`;
+  document.getElementById("hero-role").textContent = info.role;
   document.getElementById("hero-name").textContent = info.fullName;
   document.getElementById("hero-tagline").textContent = info.tagline;
 
   const img = document.getElementById("hero-image");
   img.src = info.profileImage;
   img.alt = info.profileAlt || `${info.fullName} profile photo`;
-
-  const avatarBtn = document.getElementById("hero-avatar-btn");
-  if (avatarBtn) {
-    avatarBtn.onclick = () =>
-      openModal({
-        title: info.fullName,
-        description: `${info.role} (${info.location})`,
-        image: info.profileImage,
-        technologies: [],
-        link: "",
-      });
-  }
 
   const actionsEl = document.getElementById("hero-actions");
   actionsEl.replaceChildren();
@@ -118,19 +85,15 @@ function renderAbout(about) {
   container.replaceChildren();
 
   const entries = [
-    { index: "01", title: "Introduction", text: about.intro },
-    { index: "02", title: "Background", text: about.background },
-    { index: "03", title: "Interests", text: about.interests },
-    { index: "04", title: "Goals", text: about.goals },
+    { title: "Introduction", text: about.intro },
+    { title: "Background", text: about.background },
+    { title: "Interests", text: about.interests },
+    { title: "Goals", text: about.goals },
   ];
 
   entries.forEach((entry) => {
-    const card = document.createElement("article");
-    card.className = "glass-card reveal";
-
-    const idx = document.createElement("span");
-    idx.className = "card-index";
-    idx.textContent = entry.index;
+    const article = document.createElement("article");
+    article.className = "about-item";
 
     const heading = document.createElement("h3");
     heading.textContent = entry.title;
@@ -138,8 +101,8 @@ function renderAbout(about) {
     const body = document.createElement("p");
     body.textContent = entry.text;
 
-    card.append(idx, heading, body);
-    container.appendChild(card);
+    article.append(heading, body);
+    container.appendChild(article);
   });
 }
 
@@ -147,133 +110,96 @@ function renderSkills(skills) {
   const container = document.getElementById("skills-container");
   container.replaceChildren();
 
-  skills.forEach((group, idx) => {
-    const card = document.createElement("article");
-    card.className = "glass-card skill-card reveal";
-
-    const indexEl = document.createElement("span");
-    indexEl.className = "card-index";
-    indexEl.textContent = String(idx + 1).padStart(2, "0");
+  skills.forEach((group) => {
+    const article = document.createElement("article");
+    article.className = "skill-group";
 
     const heading = document.createElement("h3");
     heading.textContent = group.category;
 
     const list = document.createElement("ul");
-    list.className = "skill-pill-list";
+    list.className = "skill-list";
 
     group.items.forEach((item) => {
       const li = document.createElement("li");
-      li.className = "skill-pill";
       li.textContent = item;
       list.appendChild(li);
     });
 
-    card.append(indexEl, heading, list);
-    container.appendChild(card);
+    article.append(heading, list);
+    container.appendChild(article);
   });
 }
 
 function renderProjectFilters(projects) {
-  const filterBar = document.getElementById("project-filters");
-  filterBar.replaceChildren();
+  const select = document.getElementById("project-filter");
+  select.replaceChildren();
 
   const techSet = new Set(["All"]);
-  projects.forEach((proj) => {
-    (proj.technologies || []).forEach((tech) => techSet.add(tech));
+  projects.forEach((project) => {
+    (project.technologies || []).forEach((tech) => techSet.add(tech));
   });
 
-  Array.from(techSet).forEach((tech) => {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = `filter-btn${state.activeFilter === tech ? " active" : ""}`;
-    btn.textContent = tech;
-    btn.addEventListener("click", () => {
-      state.activeFilter = tech;
-      renderProjectFilters(projects);
-      renderProjects(projects, tech);
-    });
-    filterBar.appendChild(btn);
+  if (!techSet.has(activeFilter)) {
+    activeFilter = "All";
+  }
+
+  techSet.forEach((tech) => {
+    const option = document.createElement("option");
+    option.value = tech;
+    option.textContent = tech;
+    option.selected = tech === activeFilter;
+    select.appendChild(option);
   });
+
+  select.onchange = () => {
+    activeFilter = select.value;
+    renderProjects(projects, activeFilter);
+  };
 }
 
 function renderProjects(projects, activeTech) {
   const container = document.getElementById("projects-container");
   container.replaceChildren();
 
-  const filtered =
-    activeTech === "All"
-      ? projects
-      : projects.filter((p) => (p.technologies || []).includes(activeTech));
+  const filteredProjects = activeTech === "All"
+    ? projects
+    : projects.filter((project) => (project.technologies || []).includes(activeTech));
 
-  filtered.forEach((project, idx) => {
-    const card = document.createElement("article");
-    card.className = "project-card";
-
-    const thumbBtn = document.createElement("button");
-    thumbBtn.type = "button";
-    thumbBtn.className = "project-thumb-btn";
-    thumbBtn.setAttribute("aria-label", `Preview ${project.title}`);
-    thumbBtn.addEventListener("click", () => openModal(project));
+  filteredProjects.forEach((project) => {
+    const article = document.createElement("article");
+    article.className = "project-card";
 
     const img = document.createElement("img");
     img.src = project.image;
-    img.alt = `${project.title} project preview`;
-    img.className = "project-thumb";
+    img.alt = `${project.title} project screenshot`;
+    img.className = "project-image";
     img.loading = "lazy";
-
-    const hint = document.createElement("span");
-    hint.className = "project-thumb-hint";
-    hint.textContent = "Preview";
-
-    thumbBtn.append(img, hint);
 
     const info = document.createElement("div");
     info.className = "project-info";
 
-    const top = document.createElement("div");
-    top.className = "project-top";
-
-    const roman = document.createElement("span");
-    roman.className = "project-roman";
-    roman.textContent = ROMAN_NUMERALS[idx] || String(idx + 1);
-
     const title = document.createElement("h3");
     title.textContent = project.title;
 
-    top.append(roman, title);
+    const description = document.createElement("p");
+    description.className = "project-description";
+    description.textContent = project.description;
 
-    const desc = document.createElement("p");
-    desc.textContent = project.description;
-
-    const techList = document.createElement("div");
-    techList.className = "tech-list";
-    (project.technologies || []).forEach((tech) => {
-      const badge = document.createElement("span");
-      badge.className = "tech-badge";
-      badge.textContent = tech;
-      techList.appendChild(badge);
-    });
-
-    const actions = document.createElement("div");
-    actions.className = "project-actions";
-
-    const previewBtn = document.createElement("button");
-    previewBtn.type = "button";
-    previewBtn.className = "project-link";
-    previewBtn.textContent = "Quick Preview";
-    previewBtn.addEventListener("click", () => openModal(project));
+    const technologies = document.createElement("p");
+    technologies.className = "project-tech";
+    technologies.textContent = `Technologies: ${(project.technologies || []).join(", ")}`;
 
     const repoLink = document.createElement("a");
     repoLink.href = project.link;
     repoLink.target = "_blank";
     repoLink.rel = "noopener noreferrer";
     repoLink.className = "project-link";
-    repoLink.textContent = "Repository ↗";
+    repoLink.textContent = "View on GitHub";
 
-    actions.append(previewBtn, repoLink);
-    info.append(top, desc, techList, actions);
-    card.append(thumbBtn, info);
-    container.appendChild(card);
+    info.append(title, description, technologies, repoLink);
+    article.append(img, info);
+    container.appendChild(article);
   });
 }
 
@@ -281,36 +207,30 @@ function renderEducation(educationList) {
   const container = document.getElementById("education-container");
   container.replaceChildren();
 
-  educationList.forEach((edu) => {
-    const card = document.createElement("article");
-    card.className = "glass-card education-card reveal";
+  educationList.forEach((education) => {
+    const article = document.createElement("article");
+    article.className = "education-item";
 
-    const meta = document.createElement("div");
-    const dateBadge = document.createElement("span");
-    dateBadge.className = "edu-date";
-    dateBadge.textContent = edu.dates;
+    const dates = document.createElement("p");
+    dates.className = "edu-date";
+    dates.textContent = education.dates;
 
-    const loc = document.createElement("p");
-    loc.className = "edu-location";
-    loc.textContent = edu.location || "";
-
-    meta.append(dateBadge, loc);
-
-    const details = document.createElement("div");
     const program = document.createElement("h3");
-    program.textContent = edu.program;
+    program.textContent = education.program;
 
     const institution = document.createElement("p");
-    institution.style.fontWeight = "500";
-    institution.style.marginBottom = "0.5rem";
-    institution.textContent = edu.institution;
+    institution.className = "edu-institution";
+    institution.textContent = education.institution;
 
-    const desc = document.createElement("p");
-    desc.textContent = edu.description;
+    const location = document.createElement("p");
+    location.className = "edu-location";
+    location.textContent = education.location || "";
 
-    details.append(program, institution, desc);
-    card.append(meta, details);
-    container.appendChild(card);
+    const description = document.createElement("p");
+    description.textContent = education.description;
+
+    article.append(dates, program, institution, location, description);
+    container.appendChild(article);
   });
 }
 
@@ -318,49 +238,34 @@ function renderContact(info, socialLinks) {
   const container = document.getElementById("contact-container");
   container.replaceChildren();
 
-  const left = document.createElement("div");
   const lead = document.createElement("p");
   lead.className = "contact-lead";
-  lead.textContent = `Open to academic collaborations, internships, and software development opportunities. Based in ${info.location}.`;
+  lead.textContent = `You can contact me for academic work, internships, or software development opportunities. I am based in ${info.location}.`;
 
-  const emailBtn = document.createElement("a");
-  emailBtn.href = `mailto:${info.email}`;
-  emailBtn.className = "btn primary-btn";
-  emailBtn.textContent = `Email ${info.email}`;
-
-  left.append(lead, emailBtn);
-
-  const right = document.createElement("div");
-  right.className = "contact-links";
-
-  const emailItem = createContactRow("Email", info.email, `mailto:${info.email}`, false);
-  right.appendChild(emailItem);
+  const list = document.createElement("ul");
+  list.className = "contact-list";
+  list.appendChild(createContactItem("Email", info.email, `mailto:${info.email}`, false));
 
   socialLinks.forEach((social) => {
-    right.appendChild(createContactRow(social.platform, social.label, social.url, true));
+    list.appendChild(createContactItem(social.platform, social.label, social.url, true));
   });
 
-  container.append(left, right);
+  container.append(lead, list);
 }
 
-function createContactRow(platform, label, href, external) {
+function createContactItem(platform, label, href, external) {
+  const item = document.createElement("li");
   const link = document.createElement("a");
   link.href = href;
-  link.className = "contact-item";
+  link.textContent = `${platform}: ${label}`;
+
   if (external) {
     link.target = "_blank";
     link.rel = "noopener noreferrer";
   }
 
-  const leftSpan = document.createElement("span");
-  leftSpan.className = "contact-platform";
-  leftSpan.textContent = platform;
-
-  const rightSpan = document.createElement("span");
-  rightSpan.textContent = `${label} ↗`;
-
-  link.append(leftSpan, rightSpan);
-  return link;
+  item.appendChild(link);
+  return item;
 }
 
 function renderFooter(footer, info) {
@@ -370,152 +275,32 @@ function renderFooter(footer, info) {
     (footer && footer.copyright) || `© ${new Date().getFullYear()} ${info.fullName}`;
 }
 
-/* Interactive Feature 1: Dark / Light Theme Toggle */
-function initThemeToggle() {
-  const toggleBtn = document.getElementById("theme-toggle");
-  const labelEl = document.getElementById("theme-label");
-  const saved = localStorage.getItem("portfolio-theme");
-
-  if (saved === "dark") {
-    document.documentElement.setAttribute("data-theme", "dark");
-    labelEl.textContent = "Light";
-  }
-
-  toggleBtn.addEventListener("click", () => {
-    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-    if (isDark) {
-      document.documentElement.removeAttribute("data-theme");
-      localStorage.setItem("portfolio-theme", "light");
-      labelEl.textContent = "Dark";
-    } else {
-      document.documentElement.setAttribute("data-theme", "dark");
-      localStorage.setItem("portfolio-theme", "dark");
-      labelEl.textContent = "Light";
-    }
-  });
-}
-
-/* Interactive Feature 2: Mobile Hamburger Menu */
 function initNavigation() {
   const navbar = document.getElementById("navbar");
-  const hamburger = document.getElementById("hamburger-btn");
-  const mobileLinks = document.querySelectorAll("#mobile-menu .nav-link");
-
-  hamburger.addEventListener("click", () => {
-    const isOpen = navbar.classList.toggle("nav-open");
-    hamburger.setAttribute("aria-expanded", String(isOpen));
-  });
-
-  mobileLinks.forEach((link) => {
-    link.addEventListener("click", () => {
-      navbar.classList.remove("nav-open");
-      hamburger.setAttribute("aria-expanded", "false");
-    });
-  });
-}
-
-/* Interactive Feature 4: Project Lightbox Modal */
-function initModal() {
-  const modal = document.getElementById("project-modal");
-  const closeBtn = document.getElementById("modal-close");
-
-  closeBtn.addEventListener("click", closeModal);
-  modal.addEventListener("click", (event) => {
-    if (event.target === modal) {
-      closeModal();
-    }
-  });
-
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && !modal.hidden) {
-      closeModal();
-    }
-  });
-}
-
-function openModal(project) {
-  state.lastFocusedEl = document.activeElement;
-  const modal = document.getElementById("project-modal");
-  document.getElementById("modal-image").src = project.image;
-  document.getElementById("modal-image").alt = `${project.title} preview`;
-  document.getElementById("modal-title").textContent = project.title;
-  document.getElementById("modal-description").textContent = project.description;
-  const modalLink = document.getElementById("modal-link");
-  if (project.link) {
-    modalLink.href = project.link;
-    modalLink.hidden = false;
-  } else {
-    modalLink.hidden = true;
-  }
-
-  const techEl = document.getElementById("modal-tech");
-  techEl.replaceChildren();
-  (project.technologies || []).forEach((tech) => {
-    const badge = document.createElement("span");
-    badge.className = "tech-badge";
-    badge.textContent = tech;
-    techEl.appendChild(badge);
-  });
-  techEl.hidden = !(project.technologies && project.technologies.length);
-
-  modal.hidden = false;
-  document.getElementById("modal-close").focus();
-}
-
-function closeModal() {
-  document.getElementById("project-modal").hidden = true;
-  if (state.lastFocusedEl && typeof state.lastFocusedEl.focus === "function") {
-    state.lastFocusedEl.focus();
-  }
-}
-
-/* Interactive Feature 5: Back-to-Top, Scroll Reveal & Active Nav */
-function initBackToTop() {
-  const btn = document.getElementById("back-to-top");
-
-  window.addEventListener("scroll", () => {
-    btn.hidden = window.scrollY < 320;
-  });
-
-  btn.addEventListener("click", () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  });
-}
-
-function revealSections() {
-  const items = document.querySelectorAll(".reveal");
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("active");
-          observer.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.12 }
-  );
-
-  items.forEach((el) => observer.observe(el));
-}
-
-function initScrollSpy() {
-  const sections = document.querySelectorAll("main section[id]");
+  const menuButton = document.getElementById("menu-button");
   const navLinks = document.querySelectorAll(".nav-link");
 
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          const id = entry.target.getAttribute("id");
-          navLinks.forEach((link) => {
-            link.classList.toggle("active", link.getAttribute("data-section") === id);
-          });
+  menuButton.addEventListener("click", () => {
+    const isOpen = navbar.classList.toggle("nav-open");
+    menuButton.setAttribute("aria-expanded", String(isOpen));
+    menuButton.textContent = isOpen ? "Close" : "Menu";
+  });
+
+  navLinks.forEach((link) => {
+    link.addEventListener("click", () => {
+      navbar.classList.remove("nav-open");
+      menuButton.setAttribute("aria-expanded", "false");
+      menuButton.textContent = "Menu";
+
+      navLinks.forEach((navLink) => {
+        const isCurrent = navLink === link;
+        navLink.classList.toggle("active", isCurrent);
+        if (isCurrent) {
+          navLink.setAttribute("aria-current", "location");
+        } else {
+          navLink.removeAttribute("aria-current");
         }
       });
-    },
-    { rootMargin: "-35% 0px -55% 0px" }
-  );
-
-  sections.forEach((section) => observer.observe(section));
+    });
+  });
 }
