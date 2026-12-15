@@ -22,9 +22,13 @@ This is my personal portfolio website built for my IT 110 final project. It show
 
 The website loads all content from `data/portfolio.json` using JavaScript. To add a new project or update information, you just edit the JSON file — no need to change the HTML or JavaScript.
 
-## Design
+## Built With
 
-Simple and clean. No animations, no complex effects, no frameworks. Just plain HTML, CSS, and JavaScript that works.
+- **HTML5** — Semantic structure
+- **CSS3** — Custom properties, responsive grid
+- **JavaScript (ES6+)** — Dynamic rendering from JSON
+- **Bootstrap 5.3** — Components, grid, icons (via CDN)
+- **GitHub Pages** — Hosting
 
 ---
 
