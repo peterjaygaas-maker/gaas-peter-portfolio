@@ -195,29 +195,39 @@ function renderEducation(educationList) {
   container.replaceChildren();
 
   educationList.forEach((education) => {
-    const article = document.createElement("article");
-    article.className = "education-item";
+    const col = document.createElement("div");
+    col.className = "col-md-6 col-lg-4";
 
-    const dates = document.createElement("p");
-    dates.className = "edu-date";
+    const card = document.createElement("div");
+    card.className = "card h-100 shadow-sm border-0";
+
+    const cardBody = document.createElement("div");
+    cardBody.className = "card-body d-flex flex-column";
+
+    const dates = document.createElement("span");
+    dates.className = "badge bg-primary mb-2";
     dates.textContent = education.dates;
 
-    const program = document.createElement("h3");
+    const program = document.createElement("h4");
+    program.className = "card-title";
     program.textContent = education.program;
 
-    const institution = document.createElement("p");
-    institution.className = "edu-institution";
+    const institution = document.createElement("h5");
+    institution.className = "card-text text-muted fw-bold";
     institution.textContent = education.institution;
 
     const location = document.createElement("p");
-    location.className = "edu-location";
-    location.textContent = education.location || "";
+    location.className = "card-text text-secondary small";
+    location.innerHTML = `<i class="bi bi-geo-alt"></i> ${education.location || ""}`;
 
     const description = document.createElement("p");
+    description.className = "card-text flex-grow-1";
     description.textContent = education.description;
 
-    article.append(dates, program, institution, location, description);
-    container.appendChild(article);
+    cardBody.append(dates, program, institution, location, description);
+    card.appendChild(cardBody);
+    col.appendChild(card);
+    container.appendChild(col);
   });
 }
 
@@ -225,34 +235,145 @@ function renderContact(info, socialLinks) {
   const container = document.getElementById("contact-container");
   container.replaceChildren();
 
-  const lead = document.createElement("p");
-  lead.className = "contact-lead";
-  lead.textContent = `You can contact me for academic work, internships, or software development opportunities. I am based in ${info.location}.`;
+  // Left column - Contact info and message
+  const leftCol = document.createElement("div");
+  leftCol.className = "col-md-6";
 
-  const list = document.createElement("ul");
-  list.className = "contact-list";
-  list.appendChild(createContactItem("Email", info.email, `mailto:${info.email}`, false));
+  const infoCard = document.createElement("div");
+  infoCard.className = "card h-100 shadow-sm border-0";
+
+  const infoCardBody = document.createElement("div");
+  infoCardBody.className = "card-body";
+
+  const lead = document.createElement("p");
+  lead.className = "lead text-muted";
+  lead.textContent = `Open to academic collaborations, internships, and software development opportunities.`;
+
+  const location = document.createElement("p");
+  location.className = "text-secondary";
+  location.innerHTML = `<i class="bi bi-geo-alt"></i> Based in ${info.location}.`;
+
+  const emailBtn = document.createElement("a");
+  emailBtn.href = `mailto:${info.email}`;
+  emailBtn.className = "btn primary-btn mb-3";
+  emailBtn.textContent = `Email Me`;
+
+  infoCardBody.append(lead, location, emailBtn);
+  infoCard.appendChild(infoCardBody);
+  leftCol.appendChild(infoCard);
+
+  // Social links card
+  const socialCard = document.createElement("div");
+  socialCard.className = "card mt-3 shadow-sm border-0";
+
+  const socialCardBody = document.createElement("div");
+  socialCardBody.className = "card-body";
+
+  const socialTitle = document.createElement("h5");
+  socialTitle.className = "card-title mb-3";
+  socialTitle.textContent = "Connect with me";
+
+  const socialList = document.createElement("ul");
+  socialList.className = "list-unstyled";
 
   socialLinks.forEach((social) => {
-    list.appendChild(createContactItem(social.platform, social.label, social.url, true));
-  });
+    const li = document.createElement("li");
+    li.className = "mb-2";
 
-  container.append(lead, list);
-}
-
-function createContactItem(platform, label, href, external) {
-  const item = document.createElement("li");
-  const link = document.createElement("a");
-  link.href = href;
-  link.textContent = `${platform}: ${label}`;
-
-  if (external) {
+    const link = document.createElement("a");
+    link.href = social.url;
+    link.className = "text-decoration-none d-flex align-items-center gap-2";
+    if (social.platform === "GitHub") {
+      link.innerHTML = `<i class="bi bi-github text-dark fs-5"></i> ${social.label}`;
+    } else if (social.platform === "Facebook") {
+      link.innerHTML = `<i class="bi bi-facebook text-primary fs-5"></i> ${social.label}`;
+    } else {
+      link.textContent = `${social.platform}: ${social.label}`;
+    }
     link.target = "_blank";
     link.rel = "noopener noreferrer";
-  }
 
-  item.appendChild(link);
-  return item;
+    li.appendChild(link);
+    socialList.appendChild(li);
+  });
+
+  socialCardBody.append(socialTitle, socialList);
+  socialCard.appendChild(socialCardBody);
+  leftCol.appendChild(socialCard);
+
+  // Right column - Simple contact form
+  const rightCol = document.createElement("div");
+  rightCol.className = "col-md-6";
+
+  const formCard = document.createElement("div");
+  formCard.className = "card h-100 shadow-sm border-0";
+
+  const formCardBody = document.createElement("div");
+  formCardBody.className = "card-body";
+
+  const formTitle = document.createElement("h5");
+  formTitle.className = "card-title mb-3";
+  formTitle.textContent = "Send a Message";
+
+  const form = document.createElement("form");
+  form.className = "needs-validation";
+  form.noValidate = true;
+
+  const nameGroup = document.createElement("div");
+  nameGroup.className = "mb-3";
+  nameGroup.innerHTML = `
+    <label for="contact-name" class="form-label">Name</label>
+    <input type="text" class="form-control" id="contact-name" required>
+    <div class="invalid-feedback">Please enter your name</div>
+  `;
+
+  const emailGroup = document.createElement("div");
+  emailGroup.className = "mb-3";
+  emailGroup.innerHTML = `
+    <label for="contact-email" class="form-label">Email</label>
+    <input type="email" class="form-control" id="contact-email" required>
+    <div class="invalid-feedback">Please enter a valid email</div>
+  `;
+
+  const subjectGroup = document.createElement("div");
+  subjectGroup.className = "mb-3";
+  subjectGroup.innerHTML = `
+    <label for="contact-subject" class="form-label">Subject</label>
+    <input type="text" class="form-control" id="contact-subject" required>
+    <div class="invalid-feedback">Please enter a subject</div>
+  `;
+
+  const messageGroup = document.createElement("div");
+  messageGroup.className = "mb-3";
+  messageGroup.innerHTML = `
+    <label for="contact-message" class="form-label">Message</label>
+    <textarea class="form-control" id="contact-message" rows="4" required></textarea>
+    <div class="invalid-feedback">Please enter a message</div>
+  `;
+
+  const submitBtn = document.createElement("button");
+  submitBtn.type = "submit";
+  submitBtn.className = "btn primary-btn w-100";
+  submitBtn.textContent = "Send Message";
+
+  form.append(nameGroup, emailGroup, subjectGroup, messageGroup, submitBtn);
+  formCardBody.append(formTitle, form);
+  formCard.appendChild(formCardBody);
+  rightCol.appendChild(formCard);
+
+  container.append(leftCol, rightCol);
+
+  // Add form validation
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (form.checkValidity()) {
+      alert("Thanks for your message! I'll get back to you soon.");
+      form.reset();
+      form.classList.remove("was-validated");
+    } else {
+      form.classList.add("was-validated");
+    }
+  });
 }
 
 function renderFooter(footer, info) {
