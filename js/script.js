@@ -90,17 +90,27 @@ function renderAbout(about) {
   ];
 
   entries.forEach((entry) => {
-    const article = document.createElement("article");
-    article.className = "about-item";
+    const col = document.createElement("div");
+    col.className = "col-md-6 col-lg-3";
+
+    const card = document.createElement("div");
+    card.className = "card h-100 border-0 shadow-sm";
+
+    const cardBody = document.createElement("div");
+    cardBody.className = "card-body";
 
     const heading = document.createElement("h3");
+    heading.className = "card-title h5 text-primary";
     heading.textContent = entry.title;
 
     const body = document.createElement("p");
+    body.className = "card-text text-muted small";
     body.textContent = entry.text;
 
-    article.append(heading, body);
-    container.appendChild(article);
+    cardBody.append(heading, body);
+    card.appendChild(cardBody);
+    col.appendChild(card);
+    container.appendChild(col);
   });
 }
 
@@ -109,23 +119,33 @@ function renderSkills(skills) {
   container.replaceChildren();
 
   skills.forEach((group) => {
-    const article = document.createElement("article");
-    article.className = "skill-group";
+    const col = document.createElement("div");
+    col.className = "col-md-6 col-lg-4";
+
+    const card = document.createElement("div");
+    card.className = "card h-100 border-0 shadow-sm";
+
+    const cardBody = document.createElement("div");
+    cardBody.className = "card-body";
 
     const heading = document.createElement("h3");
+    heading.className = "card-title h5 text-primary mb-3";
     heading.textContent = group.category;
 
-    const list = document.createElement("ul");
-    list.className = "skill-list";
+    const badgeWrap = document.createElement("div");
+    badgeWrap.className = "d-flex flex-wrap gap-2";
 
     group.items.forEach((item) => {
-      const li = document.createElement("li");
-      li.textContent = item;
-      list.appendChild(li);
+      const badge = document.createElement("span");
+      badge.className = "badge bg-light text-dark border px-3 py-2 fs-6";
+      badge.textContent = item;
+      badgeWrap.appendChild(badge);
     });
 
-    article.append(heading, list);
-    container.appendChild(article);
+    cardBody.append(heading, badgeWrap);
+    card.appendChild(cardBody);
+    col.appendChild(card);
+    container.appendChild(col);
   });
 }
 

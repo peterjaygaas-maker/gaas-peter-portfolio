@@ -200,46 +200,6 @@ button {
   gap: 10px;
 }
 
-/* About */
-.about-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
-}
-
-.about-item {
-  padding-top: 12px;
-  border-top: 1px solid #dddddd;
-}
-
-.about-item h3,
-.skill-group h3,
-.education-item h3 {
-  font-size: 18px;
-  margin-bottom: 8px;
-}
-
-.about-item p,
-.education-item p {
-  color: var(--muted-color);
-}
-
-/* Skills */
-.skills-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-}
-
-.skill-group {
-  padding: 16px;
-  border: 1px solid var(--border-color);
-}
-
-.skill-list {
-  margin-left: 20px;
-}
-
 /* Projects */
 .projects-list {
   display: grid;
@@ -292,6 +252,11 @@ button {
 .education-item:last-child {
   padding-bottom: 0;
   border-bottom: none;
+}
+
+.education-item h3 {
+  font-size: 18px;
+  margin-bottom: 8px;
 }
 
 .edu-date,
