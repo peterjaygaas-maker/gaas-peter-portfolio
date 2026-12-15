@@ -648,6 +648,14 @@ button {
   transition: background-color var(--transition-normal), border-color var(--transition-normal);
 }
 
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
 .footer-brand {
   font-weight: 600;
   color: var(--text-color);
@@ -662,6 +670,14 @@ button {
   white-space: nowrap;
   margin: 0;
   line-height: 1;
+}
+
+@media (max-width: 575.98px) {
+  .footer-inner {
+    flex-direction: column;
+    text-align: center;
+    gap: 0.5rem;
+  }
 }
 
 /* Theme toggle */
