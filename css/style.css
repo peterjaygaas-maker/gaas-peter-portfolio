@@ -30,8 +30,8 @@ img {
 }
 
 a {
-  color: #0645ad;
-  text-decoration: underline;
+  color: var(--text-color);
+  text-decoration: none;
 }
 
 button,
