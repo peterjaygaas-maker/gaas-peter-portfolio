@@ -151,16 +151,13 @@ button {
 }
 
 .secondary-btn {
-  color: var(--text-color);
-  background: #ffffff;
+  color: var(--button-text);
+  background: var(--button-bg);
 }
 
-.primary-btn:hover {
-  background: #444444;
-}
-
+.primary-btn:hover,
 .secondary-btn:hover {
-  background: #eeeeee;
+  background: #444444;
 }
 
 /* Home */
