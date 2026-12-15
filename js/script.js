@@ -390,7 +390,7 @@ function initActiveNavOnScroll() {
       });
     },
     {
-      rootMargin: `-${var(--header-height, 72px)} 0px -66% 0px`,
+      rootMargin: "-72px 0px -66% 0px",
       threshold: 0.1,
     }
   );
