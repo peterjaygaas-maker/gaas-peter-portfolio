@@ -317,17 +317,24 @@ function initNavigation() {
   const menuButton = document.getElementById("menu-button");
   const navLinks = document.querySelectorAll(".nav-link");
 
+  const menuIcon = menuButton.querySelector(".menu-icon");
+  const closeIcon = menuButton.querySelector(".close-icon");
+
   menuButton.addEventListener("click", () => {
     const isOpen = navbar.classList.toggle("nav-open");
     menuButton.setAttribute("aria-expanded", String(isOpen));
-    menuButton.textContent = isOpen ? "Close" : "Menu";
+    menuButton.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
+    menuIcon.hidden = isOpen;
+    closeIcon.hidden = !isOpen;
   });
 
   navLinks.forEach((link) => {
     link.addEventListener("click", (e) => {
       navbar.classList.remove("nav-open");
       menuButton.setAttribute("aria-expanded", "false");
-      menuButton.textContent = "Menu";
+      menuButton.setAttribute("aria-label", "Open navigation menu");
+      menuIcon.hidden = false;
+      closeIcon.hidden = true;
 
       navLinks.forEach((navLink) => {
         const isCurrent = navLink === link;
