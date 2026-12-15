@@ -175,7 +175,7 @@ button {
   height: 280px;
   flex-shrink: 0;
   object-fit: cover;
-  object-position: center;
+  object-position: center 20%;
   background: #ffffff;
   border: 1px solid var(--border-color);
 }
